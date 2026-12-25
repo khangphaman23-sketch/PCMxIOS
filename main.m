@@ -143,6 +143,12 @@ static void After(double seconds, dispatch_block_t block) {
     if (self.busy) return;
     self.busy = YES;
 
+    // bao hieu da nhan cu bam: nut doi mau xanh la 1 giay
+    UIView *label = self.button.rootViewController.view.subviews.firstObject;
+    UIColor *old = label.backgroundColor;
+    label.backgroundColor = UIColor.systemGreenColor;
+    After(1.0, ^{ label.backgroundColor = old; });
+
     CGSize screen = UIScreen.mainScreen.bounds.size;
     double x = self.target.center.x / screen.width;
     double y = self.target.center.y / screen.height;
@@ -150,7 +156,7 @@ static void After(double seconds, dispatch_block_t block) {
     self.target.hidden = YES; // an dau + de cu cham xuyen xuong game
     After(0.15, ^{ SendTouch(x, y, YES); });
     After(0.23, ^{ SendTouch(x, y, NO); });
-    After(0.40, ^{ self.target.hidden = NO; self.busy = NO; });
+    After(0.80, ^{ self.target.hidden = NO; self.busy = NO; });
 }
 
 @end

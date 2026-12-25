@@ -57,6 +57,10 @@ static void SendTouch(double x, double y, BOOL down) {
 
     void *finger = ((CreateFinger)SYM("IOHIDEventCreateDigitizerFingerEvent"))(
         kCFAllocatorDefault, now, 1, 2, mask, x, y, 0, 0, 0, down, down, 0);
+    ((SetInt)SYM("IOHIDEventSetIntegerValue"))(hand, 0x4, 1); // cam ung co san cua may
+    typedef void (*SetFloat)(void *, uint32_t, double);
+    ((SetFloat)SYM("IOHIDEventSetFloatValue"))(finger, 0xB0014, 0.04); // do rong dau ngon tay
+    ((SetFloat)SYM("IOHIDEventSetFloatValue"))(finger, 0xB0015, 0.04);
     ((Append)SYM("IOHIDEventAppendEvent"))(hand, finger, 0);
     ((SetSender)SYM("IOHIDEventSetSenderID"))(hand, 0x8000000817319375ULL);
     ((Dispatch)SYM("IOHIDEventSystemClientDispatchEvent"))(client, hand);

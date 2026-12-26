@@ -1,5 +1,5 @@
 
-name: Build PCMxIOS DEB
+name: Build PCMxIOS v1.1
 
 on:
   workflow_dispatch:
@@ -18,15 +18,37 @@ jobs:
       - name: Setup Theos
         uses: iossxx/theos-action@main
 
-      - name: Build PCMxIOS
+      - name: Build DEB Tweak
         run: |
           cd Tweak
           make clean
           make package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=roothide
 
-      - name: Upload DEB
+      - name: Build IPA App
+        run: |
+          cd App
+          make clean
+          make FINALPACKAGE=1
+
+          APP_PATH=$(find .theos -type d -name "PCMxIOS.app" | head -n 1)
+
+          if [ -z "$APP_PATH" ]; then
+            echo "Không tìm thấy PCMxIOS.app"
+            exit 1
+          fi
+
+          mkdir -p ../Payload
+          cp -R "$APP_PATH" ../Payload/PCMxIOS.app
+          ldid -S ../Payload/PCMxIOS.app/PCMxIOS
+
+          cd ..
+          zip -qr PCMxIOS-v1.1.ipa Payload
+
+      - name: Upload Builds
         uses: actions/upload-artifact@v4
         with:
-          name: PCMxIOS-v1.0-DEB
-          path: Tweak/packages/*.deb
+          name: PCMxIOS-v1.1
+          path: |
+            Tweak/packages/*.deb
+            PCMxIOS-v1.1.ipa
           if-no-files-found: error

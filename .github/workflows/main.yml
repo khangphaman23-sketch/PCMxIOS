@@ -39,7 +39,6 @@ jobs:
 
           mkdir -p ../Payload
           cp -R "$APP_PATH" ../Payload/PCMxIOS.app
-          ldid -S ../Payload/PCMxIOS.app/PCMxIOS
 
           cd ..
           zip -qr PCMxIOS-v1.1.ipa Payload

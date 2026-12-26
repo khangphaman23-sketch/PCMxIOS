@@ -43,7 +43,7 @@ jobs:
 
           cp PCMxIOSApp/Info.plist ../Payload/PCMxIOS.app/Info.plist
 
-          plutil -lint ../Payload/PCMxIOS.app/Info.plist
+          python3 -c "import plistlib; plistlib.load(open('../Payload/PCMxIOS.app/Info.plist','rb')); print('Info.plist OK')"
 
           test -f ../Payload/PCMxIOS.app/PCMxIOS
 

@@ -18,30 +18,39 @@ jobs:
       - name: Setup Theos
         uses: iossxx/theos-action@main
 
-      - name: Build DEB Tweak
+      - name: Build DEB
         run: |
           cd Tweak
           make clean
           make package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=roothide
 
-      - name: Build IPA App
+      - name: Build IPA
         run: |
           cd App
+
           make clean
           make FINALPACKAGE=1
 
-          APP_PATH=$(find .theos -type d -name "PCMxIOS.app" | head -n 1)
+          APP_PATH=$(find .theos -type d -name "PCMxIOS.app" -print -quit)
 
           if [ -z "$APP_PATH" ]; then
-            echo "Không tìm thấy PCMxIOS.app"
+            echo "ERROR: Khong tim thay PCMxIOS.app"
             exit 1
           fi
 
           mkdir -p ../Payload
           cp -R "$APP_PATH" ../Payload/PCMxIOS.app
 
+          cp PCMxIOSApp/Info.plist ../Payload/PCMxIOS.app/Info.plist
+
+          plutil -lint ../Payload/PCMxIOS.app/Info.plist
+
+          test -f ../Payload/PCMxIOS.app/PCMxIOS
+
           cd ..
           zip -qr PCMxIOS-v1.1.ipa Payload
+
+          unzip -l PCMxIOS-v1.1.ipa
 
       - name: Upload Builds
         uses: actions/upload-artifact@v4

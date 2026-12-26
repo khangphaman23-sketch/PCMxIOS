@@ -1,5 +1,5 @@
 
-name: Build PCMxIOS v1.1
+name: Build PCMxIOS v1.2
 
 on:
   workflow_dispatch:
@@ -48,14 +48,14 @@ jobs:
           test -f ../Payload/PCMxIOS.app/PCMxIOS
 
           cd ..
-          zip -qr PCMxIOS-v1.1.ipa Payload
+          zip -qr PCMxIOS-v1.2.ipa Payload
 
-          unzip -l PCMxIOS-v1.1.ipa
+          unzip -l PCMxIOS-v1.2.ipa
 
       - name: Upload Builds
         uses: actions/upload-artifact@v4
         with:
-          name: PCMxIOS-v1.1
+          name: PCMxIOS-v1.2
           path: |
             Tweak/packages/*.deb
             PCMxIOS-v1.1.ipa

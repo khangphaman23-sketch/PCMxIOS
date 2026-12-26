@@ -52,11 +52,11 @@ jobs:
 
           unzip -l PCMxIOS-v1.2.ipa
 
-      - name: Upload Builds
+            - name: Upload Builds
         uses: actions/upload-artifact@v4
         with:
           name: PCMxIOS-v1.2
           path: |
             Tweak/packages/*.deb
-            PCMxIOS-v1.1.ipa
+            PCMxIOS-v1.2.ipa
           if-no-files-found: error

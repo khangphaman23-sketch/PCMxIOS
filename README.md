@@ -44,3 +44,9 @@ Theos creates an app bundle under `.theos/obj/`. Signing/exporting an installabl
 - Registered both icon sizes in the app Info.plist and Theos app resources.
 - This update adds the app icon only; it does not itself create an IPA.
 - Build/sign the app target separately to install it on the iPhone.
+
+
+## v1.2
+- Added working in-app controls for menu preference, game profile, bubble size and color.
+- Preferences persist locally using NSUserDefaults.
+- These controls are not yet bridged to the DEB tweak; overlay activation in other apps is not implemented by this app-only update.

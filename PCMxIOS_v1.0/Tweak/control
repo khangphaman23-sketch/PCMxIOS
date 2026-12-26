@@ -1,9 +1,0 @@
-Package: com.pcmxios.tweak
-Name: PCMxIOS
-Version: 1.0.0
-Architecture: iphoneos-arm
-Description: PCMxIOS mobile floating-menu UI foundation.
-Maintainer: PCMxIOS
-Author: PCMxIOS
-Section: Tweaks
-Depends: mobilesubstrate

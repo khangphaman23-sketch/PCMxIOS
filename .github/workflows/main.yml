@@ -12,13 +12,13 @@ jobs:
     runs-on: macos-latest
 
     steps:
-      - name: Checkout PCMxIOS
+      - name: Checkout
         uses: actions/checkout@v4
 
       - name: Setup Theos
-        uses: iossxx/theos-action@v1
+        uses: iossxx/theos-action@main
 
-      - name: Build PCMxIOS RootHide
+      - name: Build PCMxIOS
         run: |
           cd Tweak
           make clean

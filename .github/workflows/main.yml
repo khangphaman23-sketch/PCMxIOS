@@ -1,0 +1,32 @@
+
+name: Build PCMxIOS DEB
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout PCMxIOS
+        uses: actions/checkout@v4
+
+      - name: Setup Theos
+        uses: iossxx/theos-action@v1
+
+      - name: Build PCMxIOS RootHide
+        run: |
+          cd Tweak
+          make clean
+          make package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=roothide
+
+      - name: Upload DEB
+        uses: actions/upload-artifact@v4
+        with:
+          name: PCMxIOS-v1.0-DEB
+          path: Tweak/packages/*.deb
+          if-no-files-found: error
